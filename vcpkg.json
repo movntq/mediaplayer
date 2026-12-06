@@ -1,0 +1,33 @@
+{
+  "name": "mediaplayer",
+  "version": "1.0.0",
+  "description": "Cross-platform desktop media player (Qt Widgets + FFmpeg + TagLib + Lua).",
+  "builtin-baseline": "917aa2532a5b0cbdd369000f884c62a74c41b683",
+  "dependencies": [
+    "qtbase",
+    "qtmultimedia",
+    "qttranslations",
+    { "name": "qttools", "default-features": false, "features": ["linguist"] },
+    {
+      "name": "ffmpeg",
+      "default-features": false,
+      "features": ["avcodec", "avformat", "swresample", "swscale"]
+    },
+    "taglib",
+    "lua"
+  ],
+  "features": {
+    "gpl-codecs": {
+      "description": "Enable GPL-licensed FFmpeg codecs (binary becomes GPL).",
+      "dependencies": [
+        { "name": "ffmpeg", "default-features": false, "features": ["gpl"] }
+      ]
+    },
+    "nonfree-codecs": {
+      "description": "Enable nonfree FFmpeg build (binary is NOT redistributable).",
+      "dependencies": [
+        { "name": "ffmpeg", "default-features": false, "features": ["nonfree"] }
+      ]
+    }
+  }
+}

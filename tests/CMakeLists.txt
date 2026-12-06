@@ -1,0 +1,13 @@
+function(mp_test name)
+  qt_add_executable(${name} ${name}.cpp)
+  set_target_properties(${name} PROPERTIES AUTOMOC ON CXX_SCAN_FOR_MODULES ON)
+  target_link_libraries(${name} PRIVATE Qt6::Test Qt6::Core
+    mp_domain mp_audio mp_video mp_playlist mp_metadata mp_artwork mp_visualization mp_persistence mp_ffmpeg)
+  add_test(NAME ${name} COMMAND ${name})
+endfunction()
+mp_test(test_queue)
+mp_test(test_playlist)
+mp_test(test_lua)
+mp_test(test_csv)
+mp_test(test_cache_clock)
+mp_test(test_backup)

@@ -1,0 +1,19 @@
+Language: Cpp
+BasedOnStyle: Microsoft
+Standard: Latest
+IndentWidth: 4
+ColumnLimit: 100
+PointerAlignment: Left
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AlwaysBreakTemplateDeclarations: Yes
+IncludeBlocks: Regroup
+# SortIncludes: Enabled
+NamespaceIndentation: All
+FixNamespaceComments: true
+SpaceAfterTemplateKeyword: true
+ReflowComments: true
+TabWidth: 4
+UseTab: AlignWithSpaces

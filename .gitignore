@@ -1,0 +1,9 @@
+.vs/
+.zed/
+.idea/
+.cache/
+.github/
+.vscode/
+
+build/
+vcpkg_*/

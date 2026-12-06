@@ -1,0 +1,164 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": { "major": 3, "minor": 30, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "win-msvc-dynamic",
+      "inherits": "base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": { "VCPKG_TARGET_TRIPLET": "x64-windows" }
+    },
+    {
+      "name": "win-msvc-static",
+      "inherits": "win-msvc-dynamic",
+      "cacheVariables": { "VCPKG_TARGET_TRIPLET": "x64-windows-static-md" }
+    },
+    {
+      "name": "win-msvc-debug",
+      "inherits": "win-msvc-dynamic",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "win-msvc-release",
+      "inherits": "win-msvc-dynamic",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "MEDIAPLAYER_ENABLE_LTO": "ON"
+      }
+    },
+    {
+      "name": "win-msvc-asan",
+      "inherits": "win-msvc-debug",
+      "cacheVariables": { "MEDIAPLAYER_SANITIZER": "asan" }
+    },
+    {
+      "name": "linux-gcc-dynamic",
+      "inherits": "base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      },
+      "cacheVariables": { "VCPKG_TARGET_TRIPLET": "x64-linux-dynamic" }
+    },
+    {
+      "name": "linux-gcc-static",
+      "inherits": "linux-gcc-dynamic",
+      "cacheVariables": { "VCPKG_TARGET_TRIPLET": "x64-linux" }
+    },
+    {
+      "name": "linux-gcc-debug",
+      "inherits": "linux-gcc-dynamic",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "linux-gcc-release",
+      "inherits": "linux-gcc-dynamic",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "linux-gcc-asan",
+      "inherits": "linux-gcc-debug",
+      "cacheVariables": { "MEDIAPLAYER_SANITIZER": "asan" }
+    },
+    {
+      "name": "linux-gcc-tsan",
+      "inherits": "linux-gcc-debug",
+      "cacheVariables": { "MEDIAPLAYER_SANITIZER": "tsan" }
+    },
+    {
+      "name": "linux-gcc-gpl",
+      "inherits": "linux-gcc-dynamic",
+      "cacheVariables": { "MEDIAPLAYER_ENABLE_GPL_CODECS": "ON" }
+    },
+    {
+      "name": "linux-clang-dynamic",
+      "inherits": "linux-gcc-dynamic",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++" }
+    },
+    {
+      "name": "mac-clang-dynamic",
+      "inherits": "base",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      },
+      "cacheVariables": { "VCPKG_TARGET_TRIPLET": "arm64-osx-dynamic" }
+    },
+    {
+      "name": "mac-clang-static",
+      "inherits": "mac-clang-dynamic",
+      "cacheVariables": { "VCPKG_TARGET_TRIPLET": "arm64-osx" }
+    },
+    {
+      "name": "mac-clang-debug",
+      "inherits": "mac-clang-dynamic",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "mac-clang-release",
+      "inherits": "mac-clang-dynamic",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "MEDIAPLAYER_ENABLE_LTO": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "win-msvc-dynamic", "configurePreset": "win-msvc-dynamic" },
+    { "name": "win-msvc-static", "configurePreset": "win-msvc-static" },
+    { "name": "win-msvc-debug", "configurePreset": "win-msvc-debug" },
+    { "name": "win-msvc-release", "configurePreset": "win-msvc-release" },
+    { "name": "win-msvc-asan", "configurePreset": "win-msvc-asan" },
+    { "name": "linux-gcc-dynamic", "configurePreset": "linux-gcc-dynamic" },
+    { "name": "linux-gcc-static", "configurePreset": "linux-gcc-static" },
+    { "name": "linux-gcc-debug", "configurePreset": "linux-gcc-debug" },
+    { "name": "linux-gcc-release", "configurePreset": "linux-gcc-release" },
+    { "name": "linux-gcc-asan", "configurePreset": "linux-gcc-asan" },
+    { "name": "linux-gcc-tsan", "configurePreset": "linux-gcc-tsan" },
+    { "name": "linux-gcc-gpl", "configurePreset": "linux-gcc-gpl" },
+    { "name": "linux-clang-dynamic", "configurePreset": "linux-clang-dynamic" },
+    { "name": "mac-clang-dynamic", "configurePreset": "mac-clang-dynamic" },
+    { "name": "mac-clang-static", "configurePreset": "mac-clang-static" },
+    { "name": "mac-clang-debug", "configurePreset": "mac-clang-debug" },
+    { "name": "mac-clang-release", "configurePreset": "mac-clang-release" }
+  ],
+  "testPresets": [
+    {
+      "name": "win-msvc-dynamic",
+      "configurePreset": "win-msvc-dynamic",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "linux-gcc-dynamic",
+      "configurePreset": "linux-gcc-dynamic",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "linux-gcc-debug",
+      "configurePreset": "linux-gcc-debug",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "mac-clang-dynamic",
+      "configurePreset": "mac-clang-dynamic",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
